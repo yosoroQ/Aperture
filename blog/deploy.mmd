@@ -1,0 +1,40 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Microsoft YaHei, Segoe UI, sans-serif", "primaryColor": "#1d2740", "primaryTextColor": "#e8eefc", "primaryBorderColor": "#4f8fd8", "lineColor": "#7f92b8", "secondaryColor": "#24304d", "tertiaryColor": "#1a2138", "background": "#12172a"}, "themeCSS": ".label { font-size: 13px; } .edgeLabel { font-size: 12px; fill: #9fb0d0; }"}}%%
+
+graph LR
+    subgraph USER["使用者"]
+        U1["双击 Aperture.exe<br/>（无安装 / 无 Python）"]
+        U2["命令行<br/>Aperture.exe --cli IN OUT"]
+    end
+
+    subgraph APP["Aperture.exe（单文件 25.9 MB）"]
+        A1["PyInstaller onefile<br/>启动时自解压到临时目录"]
+        A2["Python 3.13 运行时<br/>+ Tkinter"]
+        A3["LibRaw 0.22.2<br/>raw_r.dll"]
+        A4["Pillow (libjpeg)"]
+        A5["nef2jpg 包<br/>core / exif / gui / cli"]
+        A1 --> A2 --> A5
+        A5 --> A3
+        A5 --> A4
+    end
+
+    subgraph IO["文件系统"]
+        F1["输入目录<br/>*.NEF / DNG / ARW …"]
+        F2["输出目录<br/>同名 .jpg"]
+    end
+
+    U1 --> A1
+    U2 --> A1
+    A5 -->|"只读"| F1
+    A5 -->|"只写 JPG"| F2
+
+    subgraph CFG["用户配置"]
+        C1["%APPDATA%\\Aperture\\config.json<br/>记住上次目录与参数"]
+    end
+    A5 <--> C1
+
+    classDef app fill:#24304d,stroke:#4f8fd8,color:#e8eefc
+    classDef io fill:#1c3a2c,stroke:#7ee08f,color:#dff5e4
+    classDef user fill:#3a2f1c,stroke:#e8b04b,color:#f5e6c8
+    class A1,A2,A3,A4,A5 app
+    class F1,F2,C1 io
+    class U1,U2 user

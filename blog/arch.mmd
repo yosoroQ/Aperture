@@ -1,0 +1,48 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Microsoft YaHei, Segoe UI, sans-serif", "primaryColor": "#1d2740", "primaryTextColor": "#e8eefc", "primaryBorderColor": "#4f8fd8", "lineColor": "#7f92b8", "secondaryColor": "#24304d", "tertiaryColor": "#1a2138", "background": "#12172a"}, "flowchart": {"curve": "basis", "padding": 14}, "themeCSS": ".label { font-size: 13px; } .edgeLabel { font-size: 12px; fill: #9fb0d0; }"}}%%
+
+graph TB
+    subgraph GUI["界面层 · nef2jpg/gui.py"]
+        G1["Tkinter 界面<br/>目录选择 / 参数 / 进度 / 日志"]
+        G2["cli.py<br/>命令行入口"]
+    end
+
+    subgraph ENGINE["引擎层 · nef2jpg/core.py（无 GUI 依赖）"]
+        S1["scan_raw_files<br/>按扩展名扫描 + 自然排序"]
+        S2["convert_one<br/>单文件转换"]
+        S3["convert_batch<br/>批处理 + 进度回调 + 停止标志"]
+        S1 --> S3
+        S3 --> S2
+    end
+
+    subgraph DECODE["解码层 · LibRaw(rawpy)"]
+        D1["postprocess<br/>16bit demosaic · 相机WB · sRGB"]
+        D2["extract_thumb<br/>内嵌机身 JPEG 直取"]
+    end
+
+    subgraph META["元数据层 · nef2jpg/exif.py（自研，零依赖）"]
+        E1["TIFF/IFD 解析器"]
+        E2["偏移重映射 + 字段裁剪"]
+        E3["重建 JPEG APP1 段"]
+        E1 --> E2 --> E3
+    end
+
+    ENC["编码层 · Pillow<br/>quality=100 · subsampling=0(4:4:4)"]
+
+    OUT["输出 JPG<br/>4288×2848 · 含完整 EXIF"]
+
+    G1 -->|"on_progress / on_log"| S3
+    G2 -->|"print"| S3
+    S2 --> D1
+    S2 --> D2
+    S2 --> E1
+    D1 --> ENC
+    D2 --> ENC
+    E3 --> ENC
+    ENC --> OUT
+
+    classDef core fill:#24304d,stroke:#4f8fd8,color:#e8eefc
+    classDef meta fill:#3a2f1c,stroke:#e8b04b,color:#f5e6c8
+    classDef io fill:#1c3a2c,stroke:#7ee08f,color:#dff5e4
+    class S1,S2,S3,D1,D2,ENC core
+    class E1,E2,E3 meta
+    class OUT io

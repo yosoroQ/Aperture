@@ -1,0 +1,32 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Microsoft YaHei, Segoe UI, sans-serif", "primaryColor": "#1d2740", "primaryTextColor": "#e8eefc", "primaryBorderColor": "#4f8fd8", "lineColor": "#7f92b8", "secondaryColor": "#24304d", "tertiaryColor": "#1a2138", "background": "#12172a"}, "themeCSS": ".label { font-size: 13px; }"}}%%
+
+graph LR
+    subgraph BEFORE["首次打包 270.8 MB / 256 s"]
+        direction TB
+        A0["rawpy"] --> A1["rawpy.enhance"]
+        A1 -->|"import imageio.v3"| A2["imageio"]
+        A2 --> A3["torch 45.3MB"]
+        A2 --> A4["scipy 10.1MB"]
+        A2 --> A5["pandas 7.2MB"]
+        A2 --> A6["sklearn 5.0MB"]
+        A2 --> A7["matplotlib 4.0MB"]
+        A2 --> A8["sympy / networkx / skimage<br/>合计 ~20MB"]
+    end
+
+    subgraph FIX["排除依赖链后 25.9 MB / 23 s"]
+        direction TB
+        B0["rawpy<br/>（只保留 imread / postprocess）"] --> B1["numpy"]
+        B2["Pillow<br/>（JPEG 编码 + EXIF）"]
+        B3["Tkinter<br/>（标准库，体积≈0）"]
+    end
+
+    BEFORE -->|"PyInstaller 静态分析<br/>不做运行时可达性判断"| FIX
+    B0 --> B4["Aperture.exe"]
+    B1 --> B4
+    B2 --> B4
+    B3 --> B4
+
+    classDef bad fill:#3a2029,stroke:#e06c75,color:#f7d6da
+    classDef good fill:#1c3a2c,stroke:#7ee08f,color:#dff5e4
+    class A0,A1,A2,A3,A4,A5,A6,A7,A8 bad
+    class B0,B1,B2,B3,B4 good

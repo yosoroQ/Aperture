@@ -1,0 +1,26 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Microsoft YaHei, Segoe UI, sans-serif", "primaryColor": "#1d2740", "primaryTextColor": "#e8eefc", "primaryBorderColor": "#4f8fd8", "lineColor": "#7f92b8", "secondaryColor": "#24304d", "tertiaryColor": "#1a2138", "background": "#12172a"}, "themeCSS": ".label { font-size: 13px; } .edgeLabel { font-size: 12px; fill: #9fb0d0; }"}}%%
+
+flowchart LR
+    A["NEF / DNG / ARW …<br/>TIFF 容器"] --> B{"模式"}
+
+    B -->|"decode"| C["LibRaw 解码<br/>16bit 输出"]
+    C --> D["色彩处理<br/>相机WB · 自动提亮<br/>sRGB / AdobeRGB"]
+    D --> E["取景裁剪<br/>对齐机身原片尺寸"]
+    E --> F["Pillow 编码<br/>q100 · 4:4:4"]
+
+    B -->|"embedded"| G["extract_thumb()<br/>机身 JPEG 直取<br/>0.15 s/张"]
+    G --> F
+
+    F --> H{"保留 EXIF?"}
+    H -->|"是"| I["exif.py<br/>TIFF 解析 → 偏移重映射<br/>→ 剔除 XMP → 重建 APP1"]
+    H -->|"否"| K["直接写出"]
+    I --> K
+    K --> L["输出 JPG<br/>4288×2848"]
+
+    classDef core fill:#24304d,stroke:#4f8fd8,color:#e8eefc
+    classDef alt fill:#3a2f1c,stroke:#e8b04b,color:#f5e6c8
+    classDef io fill:#1c3a2c,stroke:#7ee08f,color:#dff5e4
+    class C,D,E,F core
+    class G alt
+    class I core
+    class L io

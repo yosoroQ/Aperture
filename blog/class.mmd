@@ -1,0 +1,65 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Microsoft YaHei, Segoe UI, sans-serif", "primaryColor": "#1d2740", "primaryTextColor": "#e8eefc", "primaryBorderColor": "#4f8fd8", "lineColor": "#7f92b8", "secondaryColor": "#24304d", "tertiaryColor": "#1a2138", "background": "#12172a"}, "themeCSS": ".label { font-size: 13px; }"}}%%
+
+classDiagram
+    class ConvertOptions {
+        +str mode
+        +int quality
+        +int subsampling
+        +str white_balance
+        +str output_color
+        +bool preserve_exif
+        +bool match_camera_size
+        +bool auto_bright
+        +bool overwrite
+        +bool recursive
+        +bool keep_structure
+        +str output_extension
+        +bool optimize
+        +describe() str
+    }
+
+    class FileResult {
+        +Path source
+        +Path target
+        +bool ok
+        +bool skipped
+        +str message
+        +int width
+        +int height
+        +float elapsed
+        +int bytes_out
+        +status() str
+    }
+
+    class BatchSummary {
+        +int total
+        +int succeeded
+        +int failed
+        +int skipped
+        +float elapsed
+        +List~FileResult~ results
+        +total_mb() float
+    }
+
+    class core {
+        +scan_raw_files(folder, recursive) List~Path~
+        +natural_sort(paths) List~Path~
+        +target_path_for(src, out, opt, root) Path
+        +decode_raw(src, opt) Image
+        +extract_embedded_jpeg(src) tuple
+        +save_jpeg(img, target, opt, src, exif) int
+        +convert_one(src, target, opt) FileResult
+        +convert_batch(files, out, opt, on_progress, on_log, should_stop) BatchSummary
+    }
+
+    class exif {
+        +extract_exif(path) bytes
+        +rebuild_exif_from_tiff(path) bytes
+        +summarize_exif(path) str
+    }
+
+    core ..> ConvertOptions : 使用
+    core ..> FileResult : 产出
+    core ..> BatchSummary : 汇总
+    core ..> exif : 调用
+    exif ..> FileResult : 无

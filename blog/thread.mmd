@@ -1,0 +1,34 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Microsoft YaHei, Segoe UI, sans-serif", "primaryColor": "#1d2740", "primaryTextColor": "#e8eefc", "primaryBorderColor": "#4f8fd8", "lineColor": "#7f92b8", "secondaryColor": "#24304d", "tertiaryColor": "#1a2138", "background": "#12172a"}, "themeCSS": ".label { font-size: 13px; } .edgeLabel { font-size: 12px; fill: #9fb0d0; }"}}%%
+
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant UI as 主线程 (Tk)
+    participant Q as Queue
+    participant W as 工作线程
+    participant R as rawpy / Pillow
+
+    U->>UI: 点击「▶ 开始转换」
+    UI->>UI: 扫描目录、收集选项、锁定按钮
+    UI->>W: start() 启动后台线程
+
+    loop 每转换一张
+        W->>R: rawpy.imread / postprocess
+        R-->>W: 16bit RGB 数组
+        W->>Q: put(("progress", 文件名, 已完成, 总数))
+        W->>Q: put(("log", "第 n/N 张 -> 4288×2848 18.55MB"))
+        Note over W: 文件写入磁盘后才推进计数
+    end
+
+    Q-->>UI: after(120ms) 轮询取出消息
+    UI->>UI: 更新进度条 / 状态栏 / 表格行
+
+    alt 用户点击「停止」
+        U->>UI: 点击「■ 停止」
+        UI->>W: stop_flag.set()（Event）
+        Note over W: 当前文件处理完即退出<br/>不杀线程，避免写坏文件
+    end
+
+    W->>Q: put(("done", summary))
+    Q-->>UI: 刷新表格 + 状态栏 + 完成弹窗
+    UI->>UI: 保存 %APPDATA%\Aperture\config.json

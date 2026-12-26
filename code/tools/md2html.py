@@ -131,7 +131,8 @@ def strip_front_matter(text: str) -> tuple[str, dict]:
         for line in m.group(1).splitlines():
             if ":" in line:
                 k, v = line.split(":", 1)
-                meta[k.strip()] = v.strip()
+                v = v.strip().strip('"').strip("'")
+                meta[k.strip()] = v
         text = text[m.end():]
     return text, meta
 

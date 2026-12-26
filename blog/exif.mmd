@@ -1,0 +1,23 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Microsoft YaHei, Segoe UI, sans-serif", "primaryColor": "#1d2740", "primaryTextColor": "#e8eefc", "primaryBorderColor": "#4f8fd8", "lineColor": "#7f92b8", "secondaryColor": "#24304d", "tertiaryColor": "#1a2138", "background": "#12172a"}, "themeCSS": ".label { font-size: 13px; } .edgeLabel { font-size: 12px; fill: #9fb0d0; }"}}%%
+
+sequenceDiagram
+    autonumber
+    participant N as NEF 文件<br/>(TIFF 容器)
+    participant P as exif.py
+    participant J as JPEG APP1
+
+    Note over N: 头 "MM" + magic(42)<br/>IFD0 @ offset 8
+    N->>P: 读取 IFD0
+
+    P->>P: 按 tag 34665 / 34853 找<br/>ExifIFD / GPSIFD 指针
+    Note right of P: 指针指向 NEF 文件内的<br/>绝对偏移，搬运即失效
+    P->>P: 递归解析子 IFD<br/>收集所有条目
+
+    P->>P: 过滤：剔除 XMP(700)、<br/>预览图偏移(513/514)、SubIFDs(302)<br/>以及 >2KB 的字段
+    Note right of P: 原始块 102,276 B<br/>超 JPEG APP1 上限 65,533 B<br/>过滤后 1,648 B
+
+    P->>P: 重算偏移：IFD0 → ExifIFD<br/>→ InteropIFD → GPSIFD<br/>并改写三个指针标签
+    P->>J: 输出重建后的 TIFF 链
+    J->>J: 前缀补 Exif\0\0
+    Note right of J: 缺此前缀时 Pillow<br/>读回会整段忽略（标签数=0）
+    J-->>J: 写入 JPEG APP1 段<br/>24 主标签 + 31 Exif 子标签 + GPS
