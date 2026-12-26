@@ -7,8 +7,6 @@ Aperture 能转换**所有主流相机**的原始文件——尼康、索尼、�
 
 [English version](README.md)
 
-技术复盘（EXIF 重建、LibRaw 踩坑、打包瘦身等）：**[BLOG.md](BLOG.md)** · 单页 HTML：**[BLOG.html](BLOG.html)**
-
 ![Aperture 桌面客户端](screenshot/aperture.png)
 
 ---

@@ -157,7 +157,11 @@ def inline_images(md_text: str, base: Path) -> str:
 def build(src: Path, dst: Path) -> None:
     raw = src.read_text(encoding="utf-8")
     text, meta = strip_front_matter(raw)
-    # 去掉正文里的一级标题（页头已经渲染过一次）
+    # 从第一个 H1 提取标题，随后去掉它（页头已经渲染过一次）
+    h1 = ""
+    m1 = re.match(r"^\s*#\s+([^\n]+)", text)
+    if m1:
+        h1 = m1.group(1).strip()
     text = re.sub(r"^\s*#\s+[^\n]*\n+", "", text, count=1)
     text = inline_images(text, src.parent)
 
@@ -181,7 +185,7 @@ def build(src: Path, dst: Path) -> None:
         formatter = HtmlFormatter(style="friendly", noclasses=False)
         pyg_css = formatter.get_style_defs(".codehilite")
 
-    title = meta.get("title", src.stem)
+    title = meta.get("title", h1 or src.stem)
     subtitle = meta.get("description", "")
     date = meta.get("date", "")
     tags = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]

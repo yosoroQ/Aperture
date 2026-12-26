@@ -20,3 +20,7 @@ dist/
 Thumbs.db
 .DS_Store
 desktop.ini
+
+# 博客文章（本地维护；图片已上传图床，不入库）
+/BLOG.md
+/BLOG.html
