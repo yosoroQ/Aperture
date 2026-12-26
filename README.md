@@ -18,6 +18,16 @@ print. Same idea, one click.
 
 ---
 
+## Download
+
+**Windows x64 — [⬇ Aperture.exe](https://github.com/yosoroQ/Aperture/releases/download/v1.0.0/Aperture.exe) (25.9 MB)**
+
+Also available from the [Releases page](https://github.com/yosoroQ/Aperture/releases).
+
+No installer, no Python, no runtime — download it, double-click it, done.
+
+---
+
 ## Features
 
 | | |
@@ -64,13 +74,10 @@ folder (e.g. `NEF + ARW + CR3 + DNG`) into the input directory and convert them 
 
 ---
 
-## Download & use
+## Use it
 
-Grab **`exe/Aperture.exe`** (≈26 MB) and double-click it. No installation, no dependencies.
-
-1. **输入文件夹** — pick the folder holding your RAW files.
-2. **输出文件夹** — pick where the JPEGs should land.
-3. Hit **▶ 开始转换**. Progress, per-file status and a log update in real time.
+Pick **输入文件夹** (the folder holding your RAW files), pick **输出文件夹**, then press
+**▶ 开始转换**. Progress, per-file status and a log update in real time.
 
 | Option | Default | What it does |
 | --- | --- | --- |

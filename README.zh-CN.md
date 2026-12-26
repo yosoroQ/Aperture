@@ -16,6 +16,16 @@ RAW 是底片，JPEG 是照片。**Aperture（光圈）**是光线在抵达传�
 
 ---
 
+## 下载
+
+**Windows x64 — [⬇ Aperture.exe](https://github.com/yosoroQ/Aperture/releases/download/v1.0.0/Aperture.exe)（25.9 MB）**
+
+也可前往 [Releases 页面](https://github.com/yosoroQ/Aperture/releases) 下载。
+
+无需安装、无需 Python、无需运行库——下载下来双击就能用。
+
+---
+
 ## 功能一览
 
 | | |
@@ -60,9 +70,7 @@ Aperture 支持 **LibRaw 0.22 能解码的全部 RAW 容器**，覆盖约 150 �
 
 ---
 
-## 下载使用
-
-拿 **`exe/Aperture.exe`**（约 26 MB）双击运行，**无需安装、无需依赖**。
+## 使用方法
 
 1. **输入文件夹**——放 RAW 文件的目录；
 2. **输出文件夹**——JPG 输出的位置；
