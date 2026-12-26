@@ -8,6 +8,8 @@ more — while keeping every EXIF shooting parameter intact.
 
 [中文文档](README.zh-CN.md)
 
+Technical write-up (deep dive into EXIF reconstruction, LibRaw quirks, packaging): **[BLOG.md](BLOG.md)**
+
 ![Aperture desktop app](screenshot/aperture.png)
 
 ---
