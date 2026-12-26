@@ -22,9 +22,9 @@ except ImportError:          # pragma: no cover
 
 CSS = """
 :root{
-  --bg:#12172a; --bg-soft:#171d33; --panel:#1d2740; --line:#2c3a5c;
-  --text:#e8eefc; --muted:#9fb0d0; --accent:#7ee08f; --blue:#5b9ae6;
-  --amber:#e8b04b; --red:#e06c75; --code-bg:#0f1424;
+  --bg:#f2f3f5; --bg-soft:#fafbfc; --panel:#ffffff; --line:#d9dee5;
+  --text:#1f2937; --muted:#5b6472; --accent:#0e8a5f; --blue:#2563eb;
+  --amber:#b45309; --red:#c41b2a; --code-bg:#f6f8fa;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -38,7 +38,7 @@ body{
 .toc{
   position:sticky; top:0; width:290px; flex:0 0 290px; height:100vh;
   overflow-y:auto; padding:28px 18px 40px 24px; border-right:1px solid var(--line);
-  background:linear-gradient(180deg,#141a2e 0%,#11162a 100%);
+  background:var(--bg-soft);
 }
 .toc h2{
   font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
@@ -51,8 +51,8 @@ body{
   display:block; color:var(--muted); text-decoration:none; font-size:13.5px;
   padding:5px 9px; border-radius:6px; line-height:1.5;
 }
-.toc a:hover{color:var(--text); background:#1e2942}
-.toc a.active{color:var(--accent); background:#1c2b3f; font-weight:600}
+.toc a:hover{color:var(--text); background:#e7ebf1}
+.toc a.active{color:var(--accent); background:#e6f4ee; font-weight:600}
 .toc .meta{font-size:12.5px; color:var(--muted); margin-top:18px; line-height:1.8}
 .toc .meta b{color:var(--text); font-weight:600}
 /* ---------- 正文 ---------- */
@@ -63,7 +63,7 @@ header.doc .sub{color:var(--muted); font-size:14px}
 header.doc .tags{margin-top:14px}
 header.doc .tags span{
   display:inline-block; margin:0 6px 6px 0; padding:2px 10px; border-radius:20px;
-  background:#1e2942; border:1px solid var(--line); color:var(--muted); font-size:12px;
+  background:#eef1f5; border:1px solid var(--line); color:var(--muted); font-size:12px;
 }
 h1,h2,h3,h4{line-height:1.4; scroll-margin-top:20px}
 h2{
@@ -71,16 +71,16 @@ h2{
   border-bottom:1px solid var(--line); font-weight:700;
 }
 h2::before{content:"§ "; color:var(--blue); font-weight:400}
-h3{font-size:18.5px; margin:34px 0 12px; color:#cfe0ff; font-weight:700}
+h3{font-size:18.5px; margin:34px 0 12px; color:#1d4fd8; font-weight:700}
 h4{font-size:16px; margin:24px 0 10px; color:var(--muted)}
 p{margin:14px 0}
-a{color:var(--blue); text-decoration:none; border-bottom:1px dotted #35507a}
+a{color:var(--blue); text-decoration:none; border-bottom:1px dotted #b6c7e8}
 a:hover{color:var(--accent); border-bottom-color:var(--accent)}
 ul,ol{padding-left:26px}
 li{margin:7px 0}
-strong{color:#fff}
+strong{color:#111827}
 code{
-  background:#1c2540; color:#9fd7ff; padding:2px 6px; border-radius:4px;
+  background:#eef1f5; color:#0b4fa5; padding:2px 6px; border-radius:4px;
   font-family:"Cascadia Mono",Consolas,monospace; font-size:13.2px;
 }
 pre{
@@ -90,20 +90,20 @@ pre{
 pre code{background:none; color:inherit; padding:0; font-size:13.1px}
 blockquote{
   margin:20px 0; padding:12px 18px; border-left:3px solid var(--blue);
-  background:#161e35; border-radius:0 8px 8px 0; color:#d7e2f7;
+  background:#f0f4fb; border-radius:0 8px 8px 0; color:#3a4658;
 }
 blockquote p{margin:8px 0}
 table{
   width:100%; border-collapse:collapse; margin:20px 0; font-size:13.8px;
-  background:var(--bg-soft); border:1px solid var(--line); border-radius:8px; overflow:hidden;
+  background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden;
 }
-th{background:#1e2942; color:#cfe0ff; text-align:left; font-weight:700}
+th{background:#eaeef4; color:#1f2937; text-align:left; font-weight:700}
 th,td{padding:9px 13px; border-bottom:1px solid var(--line); vertical-align:top}
 tr:last-child td{border-bottom:none}
-tbody tr:hover{background:#192340}
+tbody tr:hover{background:#f3f6fb}
 img{
   max-width:100%; display:block; margin:22px auto; border-radius:10px;
-  border:1px solid var(--line); background:#0f1424;
+  border:1px solid var(--line); background:#ffffff;
 }
 hr{border:none; border-top:1px solid var(--line); margin:38px 0}
 .anchor{color:var(--muted); font-size:.72em; margin-left:.45em; opacity:0; transition:opacity .15s}
@@ -178,7 +178,7 @@ def build(src: Path, dst: Path) -> None:
 
     pyg_css = ""
     if PYGMENTS:
-        formatter = HtmlFormatter(style="monokai", noclasses=False)
+        formatter = HtmlFormatter(style="friendly", noclasses=False)
         pyg_css = formatter.get_style_defs(".codehilite")
 
     title = meta.get("title", src.stem)

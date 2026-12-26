@@ -1,4 +1,4 @@
-%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Microsoft YaHei, Segoe UI, sans-serif", "primaryColor": "#1d2740", "primaryTextColor": "#e8eefc", "primaryBorderColor": "#4f8fd8", "lineColor": "#7f92b8", "secondaryColor": "#24304d", "tertiaryColor": "#1a2138", "background": "#12172a"}, "flowchart": {"curve": "basis", "padding": 14}, "themeCSS": ".label { font-size: 13px; } .edgeLabel { font-size: 12px; fill: #9fb0d0; }"}}%%
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Microsoft YaHei, Segoe UI, sans-serif", "background": "#f5f6f8", "primaryColor": "#ffffff", "primaryTextColor": "#1f2937", "primaryBorderColor": "#cbd5e1", "lineColor": "#94a3b8", "secondaryColor": "#eef2f7", "tertiaryColor": "#f8fafc", "actorBkg": "#ffffff", "actorBorder": "#cbd5e1", "actorTextColor": "#1f2937", "signalColor": "#64748b", "signalTextColor": "#334155", "labelBoxBkgColor": "#ffffff", "labelBoxBorderColor": "#cbd5e1", "labelTextColor": "#1f2937", "noteBkgColor": "#fdf6e3", "noteBorderColor": "#e0b355", "noteTextColor": "#5a4310", "loopTextColor": "#1f2937", "activationBkgColor": "#e8eefb", "activationBorderColor": "#5b8bd6"}, "flowchart": {"curve": "basis", "padding": 14}, "themeCSS": ".label { font-size: 13px; } .edgeLabel { font-size: 12px; fill: #475569; }"}}%%
 
 graph TB
     subgraph GUI["界面层 · nef2jpg/gui.py"]
@@ -40,9 +40,9 @@ graph TB
     E3 --> ENC
     ENC --> OUT
 
-    classDef core fill:#24304d,stroke:#4f8fd8,color:#e8eefc
-    classDef meta fill:#3a2f1c,stroke:#e8b04b,color:#f5e6c8
-    classDef io fill:#1c3a2c,stroke:#7ee08f,color:#dff5e4
+    classDef core fill:#eaf0fb,stroke:#5b8bd6,color:#1f2937
+    classDef meta fill:#fdf3e0,stroke:#d69a3a,color:#5a4310
+    classDef io fill:#e6f5ec,stroke:#3fa06a,color:#134b31
     class S1,S2,S3,D1,D2,ENC core
     class E1,E2,E3 meta
     class OUT io
