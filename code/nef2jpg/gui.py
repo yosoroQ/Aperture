@@ -87,13 +87,20 @@ class Nef2JpgApp(ttk.Frame):
     def _build_ui(self) -> None:
         master = self.master
         master.title(APP_TITLE)
-        # 按屏幕分辨率自适应，避免在 1366x768 等小屏上显示不全
+        # 按屏幕分辨率自适应：宽度贴合内容（不会拉出大片空白），
+        # 小屏时自动收窄，保证右侧与底部都完整可见。
         sw = master.winfo_screenwidth()
         sh = master.winfo_screenheight()
-        win_w = max(900, min(1180, sw - 60))
-        win_h = max(620, min(700, sh - 100))
+        win_w = max(880, min(948, sw - 60))
+        win_h = max(600, min(700, sh - 100))
         master.geometry(f"{win_w}x{win_h}")
-        master.minsize(min(900, sw - 40), min(600, sh - 80))
+        master.minsize(min(880, sw - 40), min(600, sh - 80))
+
+        # 让各面板随窗口均匀伸缩：表格/日志吃掉多余高度，其余面板铺满宽度
+        master.columnconfigure(0, weight=1)
+        self.columnconfigure(0, weight=1)
+        self.rowconfigure(4, weight=3)
+        self.rowconfigure(5, weight=1)
 
         # 目录设置
         dir_frame = ttk.LabelFrame(self, text="目录设置", padding=8)
@@ -172,7 +179,6 @@ class Nef2JpgApp(ttk.Frame):
         # 文件列表
         list_frame = ttk.LabelFrame(self, text="转换详情", padding=6)
         list_frame.grid(row=4, column=0, sticky="nsew", pady=(8, 0))
-        self.master.rowconfigure(4, weight=1)
         list_frame.rowconfigure(0, weight=1)
         list_frame.columnconfigure(0, weight=1)
 
@@ -195,7 +201,6 @@ class Nef2JpgApp(ttk.Frame):
         # 日志
         log_frame = ttk.LabelFrame(self, text="运行日志", padding=6)
         log_frame.grid(row=5, column=0, sticky="nsew", pady=(8, 0))
-        self.master.rowconfigure(5, weight=1)
         log_frame.rowconfigure(0, weight=1)
         log_frame.columnconfigure(0, weight=1)
         self.log = tk.Text(log_frame, height=5, wrap="word", state="disabled",

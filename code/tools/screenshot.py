@@ -1,14 +1,13 @@
-"""生成产品截图：真实跑一次小批量转换，截取窗口保存为 PNG。
+"""生成产品截图：按软件「刚打开」的原样状态截取窗口。
 
 用法:
-    python tools/screenshot.py [输出目录]
-默认输出到仓库根目录的 screenshot/ 目录。
+    python tools/screenshot.py [输出目录]          # 默认抓取初始状态
+    python tools/screenshot.py --demo [输出目录]   # 抓取跑完一批后的状态
+默认输出到仓库根目录的 screenshot/aperture.png。
 """
 from __future__ import annotations
 
-import shutil
 import sys
-import tempfile
 import time
 from pathlib import Path
 
@@ -23,11 +22,13 @@ from nef2jpg import gui as gui_mod
 
 SRC = Path(r"C:\Users\yo\Desktop\新建文件夹 (2)\100NCD90")
 DST = Path(r"C:\Users\yo\Desktop\新建文件夹 (2)\CS")
-OUT_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else \
-    Path(__file__).resolve().parents[2] / "screenshot"
+
+args = [a for a in sys.argv[1:]]
+demo = "--demo" in args
+args = [a for a in args if a != "--demo"]
+OUT_DIR = Path(args[0]) if args else Path(__file__).resolve().parents[2] / "screenshot"
 OUT_FILE = OUT_DIR / "aperture.png"
 
-# 截图时不弹窗
 messagebox.showinfo = lambda *a, **k: None
 messagebox.showwarning = lambda *a, **k: None
 messagebox.showerror = lambda *a, **k: None
@@ -41,34 +42,28 @@ def main() -> int:
     cfg = gui_mod.CONFIG_FILE
     backup = cfg.read_bytes() if cfg.exists() else None
 
-    tmp = Path(tempfile.mkdtemp(prefix="aperture_shot_"))
-    in_dir = SRC          # 用真实测试目录，截图里的路径更真实
-    out_dir = DST         # 用真实输出目录
-    out_dir.mkdir(parents=True, exist_ok=True)
-
     root = tk.Tk()
     app = gui_mod.Nef2JpgApp(root)
     root.geometry("+40+20")
 
-    app.input_dir.set(str(in_dir))
-    app.output_dir.set(str(out_dir))
-    app._refresh_list()
+    if demo:
+        app.input_dir.set(str(SRC))
+        app.output_dir.set(str(DST))
+        app._refresh_list()
+        done = {"flag": False}
+        orig_done = app._on_done
 
-    done = {"flag": False}
-    orig_done = app._on_done
+        def patched(summary):
+            orig_done(summary)
+            done["flag"] = True
 
-    def patched(summary):
-        orig_done(summary)
-        done["flag"] = True
+        app._on_done = patched
+        app._start()
 
-    app._on_done = patched
-    app._start()
-
-    def wait_and_shoot():
-        if not done["flag"]:
-            root.after(200, wait_and_shoot)
+    def shoot():
+        if demo and not done["flag"]:
+            root.after(200, shoot)
             return
-        # 置顶并等界面稳定
         root.attributes("-topmost", True)
         root.lift()
         root.update_idletasks()
@@ -86,10 +81,9 @@ def main() -> int:
         root.attributes("-topmost", False)
         root.destroy()
 
-    root.after(200, wait_and_shoot)
+    root.after(300, shoot)
     root.mainloop()
 
-    shutil.rmtree(tmp, ignore_errors=True)
     if backup is not None:
         cfg.write_bytes(backup)
     elif cfg.exists():
