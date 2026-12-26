@@ -1,7 +1,7 @@
 import re
 from pathlib import Path
 
-html = Path(r"C:\Users\yo\Desktop\新建文件夹 (2)\software\code\_build\NEF转JPG\xref-NEF转JPG.html").read_text(
+html = Path(r"C:\Users\yo\Desktop\新建文件夹 (2)\Aperture\code\_build\Aperture\xref-Aperture.html").read_text(
     encoding="utf-8", errors="ignore")
 
 for mod in ("torch", "scipy", "pandas", "imageio", "skimage", "matplotlib"):

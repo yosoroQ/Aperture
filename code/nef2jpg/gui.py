@@ -87,8 +87,13 @@ class Nef2JpgApp(ttk.Frame):
     def _build_ui(self) -> None:
         master = self.master
         master.title(APP_TITLE)
-        master.geometry("960x720")
-        master.minsize(880, 620)
+        # 按屏幕分辨率自适应，避免在 1366x768 等小屏上显示不全
+        sw = master.winfo_screenwidth()
+        sh = master.winfo_screenheight()
+        win_w = max(900, min(1180, sw - 60))
+        win_h = max(620, min(700, sh - 100))
+        master.geometry(f"{win_w}x{win_h}")
+        master.minsize(min(900, sw - 40), min(600, sh - 80))
 
         # 目录设置
         dir_frame = ttk.LabelFrame(self, text="目录设置", padding=8)
@@ -108,7 +113,7 @@ class Nef2JpgApp(ttk.Frame):
         # 转换选项
         opt_frame = ttk.LabelFrame(self, text="转换选项", padding=8)
         opt_frame.grid(row=1, column=0, sticky="ew", pady=(8, 0))
-        for col in (1, 3, 5):
+        for col in (1, 3, 5, 7):
             opt_frame.columnconfigure(col, weight=1)
 
         ttk.Label(opt_frame, text="转换模式：").grid(row=0, column=0, sticky="w")
@@ -127,19 +132,25 @@ class Nef2JpgApp(ttk.Frame):
                               values=("camera", "auto", "daylight"), width=12)
         wb_box.grid(row=0, column=5, sticky="w")
 
-        ttk.Label(opt_frame, text="色彩空间：").grid(row=1, column=0, sticky="w", pady=(6, 0))
+        ttk.Label(opt_frame, text="色彩空间：").grid(row=0, column=6, sticky="w", padx=(16, 0))
         cs_box = ttk.Combobox(opt_frame, textvariable=self.color_space, state="readonly",
                               values=("sRGB", "AdobeRGB"), width=16)
-        cs_box.grid(row=1, column=1, sticky="w", pady=(6, 0))
+        cs_box.grid(row=0, column=7, sticky="w")
 
+        # 复选框改成 3 列 x 2 行，避免一行放不下被裁掉
         checks = ttk.Frame(opt_frame)
-        checks.grid(row=1, column=2, columnspan=4, sticky="w", pady=(6, 0))
-        ttk.Checkbutton(checks, text="保留 EXIF", variable=self.keep_exif).pack(side="left")
-        ttk.Checkbutton(checks, text="匹配机身原片尺寸", variable=self.match_size).pack(side="left", padx=(12, 0))
-        ttk.Checkbutton(checks, text="自动提亮", variable=self.auto_bright).pack(side="left", padx=(12, 0))
-        ttk.Checkbutton(checks, text="覆盖同名文件", variable=self.overwrite).pack(side="left", padx=(12, 0))
-        ttk.Checkbutton(checks, text="扫描子文件夹", variable=self.recursive).pack(side="left", padx=(12, 0))
-        ttk.Checkbutton(checks, text="保留子目录结构", variable=self.keep_struct).pack(side="left", padx=(12, 0))
+        checks.grid(row=1, column=0, columnspan=8, sticky="w", pady=(8, 0))
+        check_items = (
+            ("保留 EXIF", self.keep_exif),
+            ("匹配机身原片尺寸", self.match_size),
+            ("自动提亮", self.auto_bright),
+            ("覆盖同名文件", self.overwrite),
+            ("扫描子文件夹", self.recursive),
+            ("保留子目录结构", self.keep_struct),
+        )
+        for idx, (text, var) in enumerate(check_items):
+            ttk.Checkbutton(checks, text=text, variable=var).grid(
+                row=idx // 3, column=idx % 3, sticky="w", padx=(0, 24), pady=(0, 2))
 
         # 操作区
         action_frame = ttk.Frame(self)
@@ -166,7 +177,7 @@ class Nef2JpgApp(ttk.Frame):
         list_frame.columnconfigure(0, weight=1)
 
         columns = ("name", "status", "size", "bytes", "time")
-        self.tree = ttk.Treeview(list_frame, columns=columns, show="headings", height=12)
+        self.tree = ttk.Treeview(list_frame, columns=columns, show="headings", height=7)
         heads = {"name": "文件名", "status": "状态", "size": "分辨率",
                  "bytes": "文件大小", "time": "耗时"}
         widths = {"name": 260, "status": 70, "size": 120, "bytes": 100, "time": 80}
@@ -187,7 +198,7 @@ class Nef2JpgApp(ttk.Frame):
         self.master.rowconfigure(5, weight=1)
         log_frame.rowconfigure(0, weight=1)
         log_frame.columnconfigure(0, weight=1)
-        self.log = tk.Text(log_frame, height=7, wrap="word", state="disabled",
+        self.log = tk.Text(log_frame, height=5, wrap="word", state="disabled",
                            font=("Consolas", 9))
         log_sb = ttk.Scrollbar(log_frame, orient="vertical", command=self.log.yview)
         self.log.configure(yscrollcommand=log_sb.set)

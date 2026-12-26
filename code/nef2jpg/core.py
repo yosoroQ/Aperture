@@ -1,8 +1,9 @@
-"""NEF -> JPG 转换核心引擎。
+"""Aperture —— 相机原始格式批量转 JPG 的转换核心引擎。
 
 设计要点:
-    * 解码使用 LibRaw (rawpy)，支持 Nikon NEF / NRW / DNG 等原始格式；
-    * 另外提供 "内嵌原片直取" 模式：NEF 内部本身保存了机身生成的 JPEG，
+    * 解码使用 LibRaw (rawpy)，支持尼康 NEF / NRW、索尼 ARW、佳能 CR2/CR3、
+      富士 RAF、奥林巴斯 ORF、松下 RW2、宾得 PEF、DNG 等全部 RAW 容器；
+    * 另外提供 "内嵌原片直取" 模式：RAW 内部本身保存了机身生成的 JPEG，
       可零损失、秒级提取（与相机直出 JPEG 完全一致）；
     * 编码使用 Pillow，默认 quality=100 + 4:4:4（不做色度抽样），
       最大限度保留画质；

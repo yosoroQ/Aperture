@@ -7,6 +7,8 @@ Aperture 能转换**所有主流相机**的原始文件——尼康、索尼、�
 
 [English version](README.md)
 
+![Aperture 桌面客户端](screenshot/aperture.png)
+
 ---
 
 ## 为什么叫 Aperture？
@@ -18,7 +20,7 @@ RAW 是底片，JPEG 是照片。**Aperture（光圈）**是光线在抵达传�
 
 ## 下载
 
-**Windows x64 — [⬇ Aperture.exe](https://github.com/yosoroQ/Aperture/releases/download/v1.0.0/Aperture.exe)（25.9 MB）**
+**Windows x64 — [⬇ Aperture.exe](https://github.com/yosoroQ/Aperture/releases/download/v1.0.1/Aperture.exe)（25.9 MB）**
 
 也可前往 [Releases 页面](https://github.com/yosoroQ/Aperture/releases) 下载。
 
@@ -134,9 +136,10 @@ python code\build_exe.py --clean
 
 ```
 Aperture\
-├── README.md               英文文档（本文件在 GitHub 为默认展示）
+├── README.md               英文文档（GitHub 默认展示）
 ├── README.zh-CN.md         中文文档
 ├── LICENSE
+├── screenshot\             产品截图
 ├── exe\Aperture.exe        可直接运行的成品
 └── code\
     ├── main.py             程序入口（GUI / CLI）

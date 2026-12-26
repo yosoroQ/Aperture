@@ -8,6 +8,8 @@ more — while keeping every EXIF shooting parameter intact.
 
 [中文文档](README.zh-CN.md)
 
+![Aperture desktop app](screenshot/aperture.png)
+
 ---
 
 ## Why "Aperture"?
@@ -20,7 +22,7 @@ print. Same idea, one click.
 
 ## Download
 
-**Windows x64 — [⬇ Aperture.exe](https://github.com/yosoroQ/Aperture/releases/download/v1.0.0/Aperture.exe) (25.9 MB)**
+**Windows x64 — [⬇ Aperture.exe](https://github.com/yosoroQ/Aperture/releases/download/v1.0.1/Aperture.exe) (25.9 MB)**
 
 Also available from the [Releases page](https://github.com/yosoroQ/Aperture/releases).
 
@@ -141,6 +143,7 @@ Aperture\
 ├── README.md               this file (English)
 ├── README.zh-CN.md         中文文档
 ├── LICENSE
+├── screenshot\             产品截图
 ├── exe\Aperture.exe        ready-to-run binary
 └── code\
     ├── main.py             entry point (GUI / CLI)
